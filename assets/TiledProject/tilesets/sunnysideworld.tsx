@@ -118,9 +118,24 @@
    <object id="1" x="5.03125" y="0.125" width="5.96875" height="13.8438"/>
   </objectgroup>
  </tile>
+ <tile id="410">
+  <animation>
+   <frame tileid="410" duration="110"/>
+   <frame tileid="411" duration="110"/>
+   <frame tileid="413" duration="110"/>
+  </animation>
+ </tile>
  <tile id="449" probability="2"/>
  <tile id="460" probability="2"/>
  <tile id="470" probability="4"/>
+ <tile id="478">
+  <animation>
+   <frame tileid="478" duration="110"/>
+   <frame tileid="479" duration="110"/>
+   <frame tileid="480" duration="110"/>
+   <frame tileid="481" duration="110"/>
+  </animation>
+ </tile>
  <tile id="497" type="static">
   <properties>
    <property name="OFFSET_Y" type="float" value="3"/>
@@ -138,6 +153,14 @@
    <object id="2" x="11.1" y="12.1444" width="3.06666" height="1.88889"/>
   </objectgroup>
  </tile>
+ <tile id="542">
+  <animation>
+   <frame tileid="542" duration="110"/>
+   <frame tileid="543" duration="110"/>
+   <frame tileid="544" duration="110"/>
+   <frame tileid="545" duration="110"/>
+  </animation>
+ </tile>
  <tile id="561" type="static">
   <properties>
    <property name="OFFSET_Y" type="float" value="5"/>
@@ -153,6 +176,22 @@
   <objectgroup draworder="index" id="2">
    <object id="1" x="9.98889" y="10.0778" width="2.95555" height="1.88889"/>
   </objectgroup>
+ </tile>
+ <tile id="1162">
+  <animation>
+   <frame tileid="1163" duration="130"/>
+   <frame tileid="1164" duration="130"/>
+   <frame tileid="1165" duration="130"/>
+   <frame tileid="1166" duration="130"/>
+  </animation>
+ </tile>
+ <tile id="1226">
+  <animation>
+   <frame tileid="1227" duration="130"/>
+   <frame tileid="1228" duration="130"/>
+   <frame tileid="1229" duration="130"/>
+   <frame tileid="1230" duration="130"/>
+  </animation>
  </tile>
  <tile id="1265" type="static">
   <properties>
@@ -179,6 +218,14 @@
    <frame tileid="1277" duration="200"/>
   </animation>
  </tile>
+ <tile id="1290">
+  <animation>
+   <frame tileid="1291" duration="130"/>
+   <frame tileid="1292" duration="130"/>
+   <frame tileid="1293" duration="130"/>
+   <frame tileid="1294" duration="130"/>
+  </animation>
+ </tile>
  <tile id="1330" type="static">
   <properties>
    <property name="OFFSET_Y" type="float" value="4"/>
@@ -186,6 +233,14 @@
   <objectgroup draworder="index" id="3">
    <object id="2" x="6" y="11.1556" width="3.93333" height="1.88889"/>
   </objectgroup>
+ </tile>
+ <tile id="1354">
+  <animation>
+   <frame tileid="1355" duration="130"/>
+   <frame tileid="1356" duration="130"/>
+   <frame tileid="1357" duration="130"/>
+   <frame tileid="1358" duration="130"/>
+  </animation>
  </tile>
  <tile id="2101" type="static">
   <objectgroup draworder="index" id="2">

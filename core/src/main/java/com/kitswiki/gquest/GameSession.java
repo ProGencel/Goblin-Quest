@@ -3,6 +3,8 @@ package com.kitswiki.gquest;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Cursor;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.utils.I18NBundle;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.kitswiki.gquest.components.HealthComponent;
@@ -25,6 +27,7 @@ public class GameSession {
     private final ShopManager shopManager;
     private final InventoryComponent i;
     private final HealthComponent h;
+    private final Cursor cursor;
 
     private final ObjectMap<String, I18NBundle> bundles = new ObjectMap<>();
     private I18NBundle bundle;
@@ -34,6 +37,7 @@ public class GameSession {
 
     public GameSession(Main main, AssetManager assetManager, AudioManager audioManager, GameState gameState, DialogManager dialogManager,ShopManager shopManager, InventoryComponent i,
                        HealthComponent h) {
+        this.cursor = setCursor();
         this.main = main;
         this.assetManager = assetManager;
         this.audioManager = audioManager;
@@ -48,6 +52,22 @@ public class GameSession {
 
         dialogManager.readJson(bundle);
         shopManager.readJson(bundle);
+    }
+
+    private Cursor setCursor()
+    {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("cursor/def.png"));
+
+        Cursor cursor = Gdx.graphics.newCursor(pixmap,0,0);
+        pixmap.dispose();
+        Gdx.graphics.setCursor(cursor);
+        return cursor;
+    }
+
+    public void resetTime()
+    {
+        hour = 8f;
+        day = 1;
     }
 
     public void setLanguage(LANGS langs)
@@ -74,6 +94,11 @@ public class GameSession {
         {
             bundles.put(s,I18NBundle.createBundle(baseFile,new Locale(s)));
         }
+    }
+
+    public void dispose()
+    {
+        cursor.dispose();
     }
 
     public I18NBundle getBundle() {

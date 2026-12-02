@@ -35,10 +35,10 @@
         },
         "maps/cave.tmx": {
             "expandedObjectLayers": [
-                8,
-                7,
                 9,
+                7,
                 16,
+                8,
                 4
             ],
             "scale": 1,
@@ -50,21 +50,21 @@
         },
         "maps/town.tmx": {
             "expandedObjectLayers": [
-                25,
-                30,
-                23,
                 14,
-                24,
-                32,
+                30,
                 9,
-                15,
-                4
+                24,
+                4,
+                25,
+                32,
+                23,
+                15
             ],
-            "scale": 1,
-            "selectedLayer": 4,
+            "scale": 8,
+            "selectedLayer": 7,
             "viewCenter": {
-                "x": 820.5,
-                "y": 560
+                "x": 1520.8125,
+                "y": 266.125
             }
         },
         "tilesets/SunnySide Environment.tsx": {
@@ -75,21 +75,21 @@
         "tilesets/duck.tsx": {
             "dynamicWrapping": false,
             "scaleInDock": 8,
-            "scaleInEditor": 4
+            "scaleInEditor": 8
         },
         "tilesets/props.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 0.5,
-            "scaleInEditor": 0.75
+            "scaleInEditor": 8
         },
         "tilesets/sunnysideworld.tsx": {
             "dynamicWrapping": false,
             "scaleInDock": 4,
-            "scaleInEditor": 4
+            "scaleInEditor": 8
         }
     },
-    "frame.defaultDuration": 110,
-    "last.imagePath": "C:/Desktop/libGDX/GoblinQuests/assets/TiledProject/tilesets/caverocks",
+    "frame.defaultDuration": 130,
+    "last.imagePath": "C:/Desktop/libGDX/GoblinQuests/assets/logo",
     "map.lastUsedFormat": "tmx",
     "map.tileHeight": 16,
     "map.tileWidth": 16,
@@ -104,10 +104,10 @@
     "project": "game.tiled-project",
     "property.type": "float",
     "recentFiles": [
+        "tilesets/props.tsx",
         "tilesets/sunnysideworld.tsx",
         "maps/cave.tmx",
         "tilesets/duck.tsx",
-        "tilesets/props.tsx",
         "maps/town.tmx",
         "C:/Desktop/libGDX/02-MyAssets/world.tmx",
         "tilesets/SunnySide Environment.tsx"

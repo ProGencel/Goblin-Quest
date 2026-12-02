@@ -271,6 +271,7 @@ public class GameScreen implements Screen, ChangeMap {
         engine.update(delta);
         if(pendingScreenChange != null)
         {
+            ScreenUtils.clear(0, 0, 0, 1);
             pendingScreenChange.run();
             return;
         }

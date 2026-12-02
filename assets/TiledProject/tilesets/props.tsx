@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="props" tilewidth="288" tileheight="192" tilecount="57" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="props" tilewidth="288" tileheight="192" tilecount="58" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0" type="static">
   <properties>
@@ -462,5 +462,8 @@
   <objectgroup draworder="index" id="3">
    <object id="2" x="11.1875" y="21.0469" width="9.875" height="6.03125"/>
   </objectgroup>
+ </tile>
+ <tile id="69">
+  <image source="../../logo/logo-16.png" width="16" height="16"/>
  </tile>
 </tileset>

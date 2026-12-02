@@ -49,7 +49,7 @@ public class CloudFactory {
 
         TransformComponent t = engine.createComponent(TransformComponent.class);
         t.position = getPositionRandom(c,random);
-        c.speed = MathUtils.random(20f,80f);
+        c.speed = MathUtils.random(0.2f,0.8f);
         c.speed *= c.direction;
 
         e.add(t);

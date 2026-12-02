@@ -1,5 +1,6 @@
 package com.kitswiki.gquest.hud.customActors;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -38,6 +39,8 @@ public class DialogBox extends Table {
         this.audioManager = audioManager;
 
         label = new Label("", skin);
+        Color color = Color.valueOf("#524F5BFF");
+        label.setColor(color);
         label.setAlignment(Align.topLeft);
         label.setWrap(true);
         this.add(label).expand().fill().pad(10);

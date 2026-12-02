@@ -45,8 +45,11 @@ public class CreditScreen extends ScreenAdapter {
         "#credits.asset",
         "credits.assetauthor",
         "",
-        "#credits.thanks",
+        "#credits.trtranslate",
         "credits.supporters",
+        "",
+        "#credits.logo",
+        "credits.logoAuthor",
         "",
         "#credits.end",
         "#credits.end1"

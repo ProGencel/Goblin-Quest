@@ -61,12 +61,42 @@ jsonData: {
 		{
 			class: com.ray3k.skincomposer.data.ColorData
 			color: {
+				r: 0.09411765
+				g: 0.078431375
+				b: 0.14509805
+				a: 1
+			}
+			name: outline
+		}
+		{
+			class: com.ray3k.skincomposer.data.ColorData
+			color: {
+				r: 0.91764706
+				g: 0.83137256
+				b: 0.6666667
+				a: 1
+			}
+			name: text
+		}
+		{
+			class: com.ray3k.skincomposer.data.ColorData
+			color: {
 				r: 1
 				g: 1
 				b: 1
 				a: 1
 			}
 			name: white
+		}
+		{
+			class: com.ray3k.skincomposer.data.ColorData
+			color: {
+				r: 0.89411765
+				g: 0.7294118
+				b: 0.44705883
+				a: 1
+			}
+			name: white1
 		}
 	]
 	fonts: [
@@ -1621,7 +1651,7 @@ jsonData: {
 						type: com.badlogic.gdx.graphics.Color
 						name: fontColor
 						optional: true
-						value: FontColor
+						value: text
 					}
 					background: {
 						type: com.badlogic.gdx.scenes.scene2d.utils.Drawable

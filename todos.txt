@@ -17,7 +17,7 @@ Dont show clouds when dark - DONE
 reset gamestate - DONE
 check localizations - DONE
 Better ui - DONE
-final scene goblin dialog bug check that
+final scene goblin dialog bug check that - DONE
 
 
 BEFORE RELEASE
@@ -25,10 +25,9 @@ turn of debug and fps
 
 Next Level improvements
 Cloud shadows - DONE
-Animation to waters
-Mouse Icon
-Swim
+Animation to waters - DONE
+Mouse Icon - DONE
 
 Check
-After final is game state reset ?
-localizations is okey?
+After final is game state reset ? - yes
+localizations is okay? - yes

@@ -36,6 +36,7 @@ public class Main extends Game {
     private DialogManager dialogManager;
     private ShopManager shopManager;
     private GameState gameState;
+    private GameSession gameSession;
 
     @Override
     public void create() {
@@ -47,12 +48,8 @@ public class Main extends Game {
 
         loadAssets(assetManager);
         this.gameState = new GameState();
-        loadData();
 
-        GameSession gameSession = new GameSession(this,assetManager,audioManager,gameState,dialogManager,shopManager,i, new HealthComponent());
-        Skin skin = assetManager.get("UI/ui/skin/skin.json");
-       // setScreen(new EndingScreen(new SpriteBatch(),skin.getFont("Minecraft_2"),() -> System.out.printf("asda")));
-        //setScreen(new CreditScreen(new SpriteBatch(),skin.getFont("Minecraft_2"),() -> System.out.printf("asd"),gameSession.getBundle()));
+        gameSession = new GameSession(this,assetManager,audioManager,gameState,dialogManager,shopManager,i, new HealthComponent());
 
         setScreen(new MainMenuScreen(gameSession,this));
     }
@@ -97,6 +94,9 @@ public class Main extends Game {
 
     @Override
     public void setScreen(Screen screen) {
+        gameSession.getInv().gold = 0;
+        gameSession.getInv().inventory.clear();
+        gameSession.resetTime();
         Screen old = getScreen();
         super.setScreen(screen);
         if(old != null && old != screen)
@@ -108,12 +108,12 @@ public class Main extends Game {
     @Override
     public void dispose() {
         Screen current = getScreen();
-        //saveGame();           TODO : After build change this and on everywhere !!!!!
         super.dispose();
         if(current != null)
         {
             current.dispose();
             assetManager.dispose();
+            gameSession.dispose();
         }
     }
 
