@@ -22,7 +22,9 @@ public class AudioManager {
         DEATH,
         MENU,
         MYSTERIOUS,
-        CREDIT
+        CREDIT,
+        CLICK,
+        HOVER
     }
 
     public enum OPT
@@ -151,6 +153,12 @@ public class AudioManager {
             }
             case MYSTERIOUS -> {
                 return "audio/mysterious.mp3";
+            }
+            case CLICK -> {
+                return "audio/click.wav";
+            }
+            case HOVER -> {
+                return "audio/hover.wav";
             }
             default -> throw new IllegalArgumentException("cant find audio");
         }

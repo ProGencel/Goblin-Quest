@@ -218,6 +218,10 @@ public class EntityFactory {
         e.add(d);
         e.add(b);
         e.add(new InteractComponent());
+        if(d.dialogId.equals("goblin"))
+        {
+            e.add(new ExcComponent());
+        }
 
         return e;
     }

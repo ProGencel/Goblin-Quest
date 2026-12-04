@@ -5,7 +5,6 @@ import com.badlogic.ashley.core.*;
 import com.badlogic.ashley.utils.ImmutableArray;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.GL20;
@@ -23,21 +22,21 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.kitswiki.gquest.GameSession;
 import com.kitswiki.gquest.Main;
-import com.kitswiki.gquest.ai.skeleton.SkeletonState;
-import com.kitswiki.gquest.components.SkeletonAIComponent;
-import com.kitswiki.gquest.effects.BlackScreen;
-import com.kitswiki.gquest.enums.BACK_MUSIC;
-import com.kitswiki.gquest.factories.CloudFactory;
-import com.kitswiki.gquest.factories.LightFactory;
-import com.kitswiki.gquest.hud.*;
 import com.kitswiki.gquest.ai.pathfinding.TileGraph;
+import com.kitswiki.gquest.ai.skeleton.SkeletonState;
 import com.kitswiki.gquest.components.EnemyAIComponent;
 import com.kitswiki.gquest.components.InventoryComponent;
+import com.kitswiki.gquest.components.SkeletonAIComponent;
 import com.kitswiki.gquest.debug.AIDebugRenderer;
 import com.kitswiki.gquest.debug.DebugPhsic;
+import com.kitswiki.gquest.effects.BlackScreen;
 import com.kitswiki.gquest.effects.ScreenFade;
+import com.kitswiki.gquest.enums.BACK_MUSIC;
+import com.kitswiki.gquest.factories.CloudFactory;
 import com.kitswiki.gquest.factories.EntityFactory;
+import com.kitswiki.gquest.factories.LightFactory;
 import com.kitswiki.gquest.factories.PortalFactory;
+import com.kitswiki.gquest.hud.*;
 import com.kitswiki.gquest.interfaces.ChangeMap;
 import com.kitswiki.gquest.listeners.GameContactListener;
 import com.kitswiki.gquest.managers.AudioManager;
@@ -156,7 +155,7 @@ public class GameScreen implements Screen, ChangeMap {
             },() ->{
             audioManager.stopMusic();
             main.setScreen(new MainMenuScreen(gameSession,main));
-        });
+        },gameSession);
 
         spawnPos = mapReader.getPointByProperty("spawns","spawnId",spawnId).getPosition();
         aiEntities = engine.getEntitiesFor(Family.all(EnemyAIComponent.class).get());
@@ -244,7 +243,10 @@ public class GameScreen implements Screen, ChangeMap {
         BACK_MUSIC back = BACK_MUSIC.TOWN;
         if ("cave".equals(pendingMap))
         {
-            gameState.set("goblin.cave_entry");
+            if(!gameState.has("goblin.cave_entry"))
+            {
+                gameState.set("goblin.cave_entry");
+            }
             back = BACK_MUSIC.CAVE;
         }
         gameSession.setDay(dayNightSystem.getDay());

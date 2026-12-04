@@ -35,36 +35,36 @@
         },
         "maps/cave.tmx": {
             "expandedObjectLayers": [
-                9,
-                7,
-                16,
                 8,
-                4
+                9,
+                16,
+                4,
+                7
             ],
             "scale": 1,
-            "selectedLayer": 4,
+            "selectedLayer": 2,
             "viewCenter": {
-                "x": 800.5,
-                "y": 800
+                "x": 791.5,
+                "y": 856
             }
         },
         "maps/town.tmx": {
             "expandedObjectLayers": [
-                14,
-                30,
-                9,
-                24,
-                4,
                 25,
+                14,
+                9,
+                4,
+                24,
                 32,
+                15,
                 23,
-                15
+                30
             ],
-            "scale": 8,
-            "selectedLayer": 7,
+            "scale": 0.75,
+            "selectedLayer": 19,
             "viewCenter": {
-                "x": 1520.8125,
-                "y": 266.125
+                "x": 603.3333333333333,
+                "y": 674.6666666666666
             }
         },
         "tilesets/SunnySide Environment.tsx": {
@@ -104,10 +104,10 @@
     "project": "game.tiled-project",
     "property.type": "float",
     "recentFiles": [
-        "tilesets/props.tsx",
         "tilesets/sunnysideworld.tsx",
         "maps/cave.tmx",
         "tilesets/duck.tsx",
+        "tilesets/props.tsx",
         "maps/town.tmx",
         "C:/Desktop/libGDX/02-MyAssets/world.tmx",
         "tilesets/SunnySide Environment.tsx"

@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -37,6 +38,7 @@ public class RenderSystem extends SortedIteratingSystem {
     private final ComponentMapper<TransformComponent> tsc = ComponentMapper.getFor(TransformComponent.class);
     private final ComponentMapper<RoofComponent> r = ComponentMapper.getFor(RoofComponent.class);
     private final ComponentMapper<CloudComponent> c = ComponentMapper.getFor(CloudComponent.class);
+    private final ComponentMapper<ExcComponent> e = ComponentMapper.getFor(ExcComponent.class);
 
     private final Family roofFamily = Family.all(RoofComponent.class).get();
     private final Family cloudFamily = Family.all(CloudComponent.class).get();
@@ -49,12 +51,16 @@ public class RenderSystem extends SortedIteratingSystem {
     private final GameScreen currScreen;
     private final RayHandler rayHandler;
     private final TiledMapReader mapReader;
+    private final GameSession gameSession;
 
     private final Array<Rectangle> maskRecs = new Array<>();
     private final TextureRegion whitePixel;
 
     private final int aboveIndex;
     private final MapLayer aboveLayer;
+    private boolean boolChecker = true;
+
+    private float elapsedTime = 0f;
 
     public RenderSystem(SpriteBatch batch, TiledMap map, OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, Stage dialogStage,
                         GameScreen screen, Viewport viewport, RayHandler rayHandler, GameSession gameSession, TiledMapReader mapReader) {
@@ -63,6 +69,7 @@ public class RenderSystem extends SortedIteratingSystem {
         this.camera = camera;
 //        camera.zoom = 5f;
         this.mapRenderer = mapRenderer;
+        this.gameSession = gameSession;
         this.dialogStage = dialogStage;
         this.currScreen = screen;
         this.viewport = viewport;
@@ -81,7 +88,7 @@ public class RenderSystem extends SortedIteratingSystem {
     @Override
     public void update(float deltaTime) {
         forceSort();
-
+        elapsedTime += deltaTime;
         viewport.apply();
         mapRenderer.setView(camera);
         mapRenderer.render();
@@ -125,6 +132,25 @@ public class RenderSystem extends SortedIteratingSystem {
     protected void processEntity(Entity entity, float deltaTime) {
         Vector2 pos = tsc.get(entity).position;
         TextureComponent tc = this.tc.get(entity);
+
+        if(e.has(entity))
+        {
+            if(boolChecker && gameSession.getGameState().has("goblin.cave_entry"))
+            {
+                e.get(entity).isReadyForExc = true;
+                boolChecker = false;
+            }
+            if(e.get(entity).isReadyForExc)
+            {
+                TextureRegion regionExc = gameSession.getAssetManager().get("atlas/cooked/gquest.atlas", TextureAtlas.class).findRegion("excMark");
+                float w = 2;
+                float h = 2;
+                float x = pos.x - w/2 + 0.1f;
+                float y = pos.y - h/2 + 2;
+                float offSetY = MathUtils.sin(elapsedTime * 3f) * 0.25f;
+                batch.draw(regionExc,x,y+offSetY,w,h);
+            }
+        }
 
         for(TextureRegion region : this.tc.get(entity).regions)
         {

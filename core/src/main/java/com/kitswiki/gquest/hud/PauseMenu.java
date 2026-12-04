@@ -1,12 +1,9 @@
 package com.kitswiki.gquest.hud;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
@@ -16,7 +13,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.I18NBundle;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.kitswiki.gquest.GameSession;
 import com.kitswiki.gquest.hud.mainMenu.SettingdDialog;
+import com.kitswiki.gquest.hud.utils.HudUtils;
 
 public class PauseMenu {
 
@@ -32,7 +31,7 @@ public class PauseMenu {
     private int volumeM;
 
     public PauseMenu(Skin skin, SpriteBatch batch, I18NBundle bundle,
-                     Runnable onResume, Runnable onMainMenu) {
+                     Runnable onResume, Runnable onMainMenu, GameSession gameSession) {
         this.stage = new Stage(new FitViewport(640, 360), batch);
         this.skin = skin;
         this.onResume = onResume;
@@ -40,12 +39,12 @@ public class PauseMenu {
         this.volume = prefs.getInteger("vol", 50);
         this.volumeM = prefs.getInteger("mus",50);
 
-        set(bundle);
+        set(bundle, gameSession);
     }
 
-    private void set(I18NBundle bundle)
+    private void set(I18NBundle bundle, GameSession gameSession)
     {
-        setDialog(bundle);
+        setDialog(bundle,gameSession);
         Table root = new Table();
         root.setFillParent(true);
         root.setBackground(skin.newDrawable("white", 0f, 0f, 0f, 0.6f));
@@ -94,6 +93,7 @@ public class PauseMenu {
         panel.add(content).row();
         panel.add(buttonTable);
 
+        HudUtils.addButtonSounds(gameSession.getAudioManager(),mainMenuButton,resumeButton);
         root.add(panel);
         stage.addActor(root);
 
@@ -162,7 +162,7 @@ public class PauseMenu {
         return new Slider(0f, 100f, 1f, false, style);
     }
 
-    private void setDialog(I18NBundle bundle)
+    private void setDialog(I18NBundle bundle, GameSession gameSession)
     {
         String sure = bundle.get("sure");
         String yes = bundle.get("yes");
@@ -197,6 +197,8 @@ public class PauseMenu {
         yesB.pad(10);
         TextButton no = new TextButton(cancel,skin);
         no.pad(10);
+
+        HudUtils.addButtonSounds(gameSession.getAudioManager(),yesB,no);
 
         dialog.button(no, true);
         dialog.button(yesB, false);

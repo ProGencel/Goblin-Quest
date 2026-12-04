@@ -40,6 +40,7 @@ public class CollectableInteractSystem extends IteratingSystem {
             }
             i.inventory.add(c.id);
             getEngine().removeEntity(e);
+            con.touching.removeValue(e,true);
             gameState.set("duckGob.duck_collected");
         }
     }

@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.I18NBundle;
 import com.kitswiki.gquest.GameSession;
+import com.kitswiki.gquest.hud.utils.HudUtils;
 
 public class SettingdDialog extends Dialog {
 
@@ -41,6 +42,7 @@ public class SettingdDialog extends Dialog {
             }
         });
         applyButton.pad(7);
+        HudUtils.addButtonSounds(builder.getGameSession().getAudioManager(),closeButton,applyButton);
         button(closeButton);
         button(applyButton);
         key(Input.Keys.ESCAPE, null);
@@ -89,12 +91,26 @@ public class SettingdDialog extends Dialog {
                 volumeM = value;
             }
         });
+        HudUtils.addButtonSounds(builder.getGameSession().getAudioManager(),selectBox);
+
         soundTable.add(new Label(builder.getGameSession().getBundle().get("music"),skin)).left().padRight(20);
         soundTable.add(sliderM).width(200);
         soundTable.add(valueLabelM).width(50).padLeft(5);
 
         content.add(lanTable).pad(15).row();
-        content.add(soundTable).pad(15);
+        content.add(soundTable).pad(15).row();
+
+        TextButton controlsButton = new TextButton(builder.getGameSession().getBundle().get("controls"), skin);
+        controlsButton.pad(7);
+        controlsButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                showControlsDialog(skin, builder);
+            }
+        });
+        HudUtils.addButtonSounds(builder.getGameSession().getAudioManager(), controlsButton);
+        content.add(controlsButton).pad(15);
+
     }
 
     private static SelectBox<String> createSelectBox(Skin skin, MainMenuBuilder builder) {
@@ -158,6 +174,33 @@ public class SettingdDialog extends Dialog {
                 return "English";
             }
         }
+    }
+
+    private void showControlsDialog(Skin skin, MainMenuBuilder builder) {
+        I18NBundle bundle = builder.getGameSession().getBundle();
+
+        Dialog controls = new Dialog(bundle.get("controls"), skin);
+        controls.setModal(true);
+        controls.setMovable(false);
+        controls.setResizable(false);
+        controls.getTitleLabel().setAlignment(Align.center);
+        controls.getTitleTable().padTop(25);
+        controls.getButtonTable().padBottom(15);
+
+        Table content = controls.getContentTable();
+        content.pad(20);
+        content.add(new Label(bundle.get("movement"), skin)).left().padRight(40);
+        content.add(new Label("WASD", skin)).right().row();
+        content.add(new Label(bundle.get("interact"), skin)).left().padRight(40).padTop(10);
+        content.add(new Label("E", skin)).right().padTop(10);
+
+        TextButton closeButton = new TextButton(bundle.get("close"), skin);
+        closeButton.pad(7);
+        HudUtils.addButtonSounds(builder.getGameSession().getAudioManager(), closeButton);
+        controls.button(closeButton);
+        controls.key(Input.Keys.ESCAPE, null);
+
+        controls.show(getStage());
     }
 
     private static Window.WindowStyle createStyle(Skin skin) {

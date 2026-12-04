@@ -18,7 +18,9 @@ reset gamestate - DONE
 check localizations - DONE
 Better ui - DONE
 final scene goblin dialog bug check that - DONE
-
+duck bug - DONE
+add buton hover and click sound - DONE
+add control showing panel - DONE
 
 BEFORE RELEASE
 turn of debug and fps

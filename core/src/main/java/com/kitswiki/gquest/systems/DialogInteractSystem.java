@@ -22,7 +22,7 @@ public class DialogInteractSystem extends IteratingSystem {
     private final ComponentMapper<PlayerComponent> p = ComponentMapper.getFor(PlayerComponent.class);
     private final ComponentMapper<StateComponent> s = ComponentMapper.getFor(StateComponent.class);
     private final ComponentMapper<InventoryComponent> inv = ComponentMapper.getFor(InventoryComponent.class);
-    private final ComponentMapper<SkeletonAIComponent> ske = ComponentMapper.getFor(SkeletonAIComponent.class);
+    private final ComponentMapper<ExcComponent> e = ComponentMapper.getFor(ExcComponent.class);
 
     private final Entity player;
     private final DialogBox dialogBox;
@@ -101,6 +101,10 @@ public class DialogInteractSystem extends IteratingSystem {
                 return;
             }
             startDialog(d.get(entity).dialogId);
+            if(e.has(entity))
+            {
+                this.e.get(entity).isReadyForExc = false;
+            }
             s.get(player).set(CharacterState.STOP);
         }
     }

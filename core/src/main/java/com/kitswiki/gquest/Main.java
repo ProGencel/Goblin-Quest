@@ -89,6 +89,8 @@ public class Main extends Game {
         assetManager.load("audio/menu.mp3", Music.class);
         assetManager.load("audio/credit.mp3", Music.class);
         assetManager.load("audio/mysterious.mp3", Music.class);
+        assetManager.load("audio/click.wav", Sound.class);
+        assetManager.load("audio/hover.wav", Sound.class);
         assetManager.finishLoading();
     }
 

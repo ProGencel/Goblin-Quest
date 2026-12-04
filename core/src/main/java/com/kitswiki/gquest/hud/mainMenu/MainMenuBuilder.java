@@ -3,16 +3,19 @@ package com.kitswiki.gquest.hud.mainMenu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.Cell;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.I18NBundle;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.kitswiki.gquest.GameSession;
 import com.kitswiki.gquest.Main;
 import com.kitswiki.gquest.enums.BACK_MUSIC;
 import com.kitswiki.gquest.hud.customActors.ShadowLabel;
+import com.kitswiki.gquest.hud.utils.HudUtils;
 import com.kitswiki.gquest.screens.GameScreen;
 
 import java.util.function.Supplier;
@@ -89,6 +92,8 @@ public class MainMenuBuilder {
         sizela(textTable.add(textButton)).width(200).pad(10).row();
         sizela(textTable.add(textButton1)).width(200).pad(10).row();
         sizela(textTable.add(textButton2)).width(200).pad(10).row();
+
+        HudUtils.addButtonSounds(gameSession.getAudioManager(),textButton,textButton1,textButton2);
 
         ShadowLabel title = new ShadowLabel("GOBLIN QUEST",skin,"TITLE");
         title.setShadow(3f, -5f, 0.7f);
