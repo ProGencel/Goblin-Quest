@@ -56,9 +56,12 @@ public class PauseMenu {
         Label title = new Label(bundle.get("pause"), skin);
         title.setAlignment(Align.center);
 
+        SelectBox<String> selectBox = SettingdDialog.createSelectBoxVoice(skin);
+
         Table content = new Table();
         content.pad(20);
-        content.add(createSoundTable(bundle)).pad(15);
+        content.add(selectBox).row();
+        content.add(createSoundTable(bundle)).pad(15).row();
 
         TextButton resumeButton = new TextButton(bundle.get("continue"), skin);
         resumeButton.pad(7);

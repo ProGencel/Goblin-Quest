@@ -21,6 +21,8 @@ final scene goblin dialog bug check that - DONE
 duck bug - DONE
 add buton hover and click sound - DONE
 add control showing panel - DONE
+duck bug still needs fix - DONE
+default sound settings are 0 fix that
 
 BEFORE RELEASE
 turn of debug and fps

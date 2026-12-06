@@ -60,11 +60,11 @@
                 23,
                 30
             ],
-            "scale": 0.75,
-            "selectedLayer": 19,
+            "scale": 3,
+            "selectedLayer": 12,
             "viewCenter": {
-                "x": 603.3333333333333,
-                "y": 674.6666666666666
+                "x": 1020,
+                "y": 565.3333333333333
             }
         },
         "tilesets/SunnySide Environment.tsx": {

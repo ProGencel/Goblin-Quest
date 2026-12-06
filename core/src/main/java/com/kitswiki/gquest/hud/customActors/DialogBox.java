@@ -7,7 +7,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.kitswiki.gquest.hud.DialogManager;
+import com.kitswiki.gquest.hud.mainMenu.SettingdDialog;
 import com.kitswiki.gquest.managers.AudioManager;
+import com.kitswiki.gquest.managers.VoiceManager;
 
 public class DialogBox extends Table {
 
@@ -20,6 +22,9 @@ public class DialogBox extends Table {
     private float soundTimer;
     private int visibleChars;
     private boolean open;
+    private final VoiceManager voiceManager;
+    private String[] lineKeys;
+    private boolean voiced;
 
     private Array<DialogManager.Choice> choices;
     private boolean choosing;
@@ -32,11 +37,12 @@ public class DialogBox extends Table {
     private boolean shopMode;
     private String header;
 
-    public DialogBox(Skin skin, AudioManager audioManager) {
+    public DialogBox(Skin skin, AudioManager audioManager, VoiceManager voiceManager) {
         super(skin);
 
         this.setBackground(skin.getDrawable("dialog"));
         this.audioManager = audioManager;
+        this.voiceManager = voiceManager;
 
         label = new Label("", skin);
         Color color = Color.valueOf("#524F5BFF");
@@ -48,19 +54,31 @@ public class DialogBox extends Table {
         setVisible(false);
     }
 
-    public void start(String[] lines, Array<DialogManager.Choice> choices) {
+    public void start(String[] lines, String[] lineKeys, Array<DialogManager.Choice> choices) {
         this.lines = lines;
+        this.lineKeys = lineKeys;
         this.choices = choices;
         this.choosing = false;
         this.picked = null;
         this.lineIndex = 0;
         this.visibleChars = 0;
         this.charTimer = 0;
+        this.soundTimer = 0;
         this.open = true;
         this.header = null;
         this.shopMode = false;
         label.setText("");
         setVisible(true);
+
+        playCurrentVoice();
+    }
+
+    private void playCurrentVoice()
+    {
+        if(SettingdDialog.prefs.getString("voice").equals("az"))
+        {
+            voiced = voiceManager.play(lineKeys[lineIndex]);
+        }
     }
 
     public void advance() {
@@ -80,10 +98,13 @@ public class DialogBox extends Table {
             if (lineIndex < lines.length) {
                 visibleChars = 0;
                 charTimer = 0;
+                soundTimer = 0;
                 label.setText("");
+                playCurrentVoice();
             }
             else if(choices != null)
             {
+                voiceManager.stop();
                 choosing = true;
                 selected = 0;
                 scrollOffSet = 0;
@@ -159,6 +180,7 @@ public class DialogBox extends Table {
     }
 
     public void close() {
+        voiceManager.stop();
         this.open = false;
         this.shopMode = false;
         setVisible(false);
@@ -206,7 +228,8 @@ public class DialogBox extends Table {
                 charTimer = 0;
                 label.setText(currentLine.substring(0, visibleChars));
             }
-            if (soundTimer >= 0.05f) {
+            voiced = !SettingdDialog.prefs.getString("voice").equals("...");
+            if (!voiced && soundTimer >= 0.05f) {
                 audioManager.playSound(AudioManager.TYPE.DIALOG, AudioManager.OPT.ONCE,0.3f);
                 soundTimer = 0f;
             }

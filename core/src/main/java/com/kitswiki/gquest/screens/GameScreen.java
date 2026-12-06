@@ -106,6 +106,9 @@ public class GameScreen implements Screen, ChangeMap {
 
     public GameScreen(GameSession gameSession, String mapPath, String spawnId,
                       boolean startFadedIn, BACK_MUSIC backMusic) {
+
+        gameSession.getVoiceManager().build();
+
         this.main = gameSession.getMain();
         this.gameSession = gameSession;
 
@@ -227,10 +230,9 @@ public class GameScreen implements Screen, ChangeMap {
             return;
         }
         if ("cave".equals(map) && isCaveBusy()) {
-            if (!hud.getDialogBox().isOpen()) {
-                hud.getDialogBox().start(
-                    new String[]{gameSession.getBundle().get("cave.busy")}, null
-                );
+            if (!hud.getDialogBox().isOpen())
+            {
+                hud.getDialogBox().start(new String[]{gameSession.getBundle().get("cave.busy")},new String[]{gameSession.getBundle().get("cave.busy")}, null);
             }
             return;
         }

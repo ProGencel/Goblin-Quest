@@ -14,6 +14,7 @@ import com.kitswiki.gquest.hud.GameState;
 import com.kitswiki.gquest.hud.ShopManager;
 import com.kitswiki.gquest.hud.mainMenu.SettingdDialog;
 import com.kitswiki.gquest.managers.AudioManager;
+import com.kitswiki.gquest.managers.VoiceManager;
 
 import java.util.Locale;
 
@@ -28,6 +29,7 @@ public class GameSession {
     private final InventoryComponent i;
     private final HealthComponent h;
     private final Cursor cursor;
+    private final VoiceManager voiceManager;
 
     private final ObjectMap<String, I18NBundle> bundles = new ObjectMap<>();
     private I18NBundle bundle;
@@ -46,9 +48,21 @@ public class GameSession {
         this.shopManager = shopManager;
         this.i = i;
         this.h = h;
+        this.voiceManager = new VoiceManager(assetManager);
 
         this.setBundles();
-        this.bundle = bundles.get(SettingdDialog.prefs.getString("lang"));
+
+        String lang = SettingdDialog.prefs.getString("lang", "en");
+
+        if(!bundles.containsKey(lang))
+        {
+            lang = "en";
+        }
+
+        SettingdDialog.prefs.putString("lang", lang);
+        SettingdDialog.prefs.flush();
+
+        this.bundle = bundles.get(lang);
 
         dialogManager.readJson(bundle);
         shopManager.readJson(bundle);
@@ -159,7 +173,9 @@ public class GameSession {
         return audioManager;
     }
 
-
+    public VoiceManager getVoiceManager() {
+        return voiceManager;
+    }
 
     public enum LANGS
     {

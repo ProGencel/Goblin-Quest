@@ -135,8 +135,7 @@ public class DialogInteractSystem extends IteratingSystem {
     private void show(DialogManager.DialogEntry e)
     {
         currentEntry = e;
-
-        dialogBox.start(e.lines, dialogReader.visibleChoices(e, gameState));
+        dialogBox.start(e.lines, e.lineKeys, dialogReader.visibleChoices(e, gameState));
     }
 
     private void enterShop(String shopId)

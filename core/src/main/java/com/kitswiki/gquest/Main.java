@@ -7,7 +7,6 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
@@ -15,15 +14,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.kitswiki.gquest.components.HealthComponent;
 import com.kitswiki.gquest.components.InventoryComponent;
 import com.kitswiki.gquest.datas.SavedData;
-import com.kitswiki.gquest.enums.BACK_MUSIC;
 import com.kitswiki.gquest.hud.DialogManager;
 import com.kitswiki.gquest.hud.GameState;
 import com.kitswiki.gquest.hud.ShopManager;
 import com.kitswiki.gquest.managers.AudioManager;
-import com.kitswiki.gquest.screens.CreditScreen;
-import com.kitswiki.gquest.screens.EndingScreen;
-import com.kitswiki.gquest.screens.GameScreen;
 import com.kitswiki.gquest.screens.MainMenuScreen;
+import com.kitswiki.gquest.utils.AssetUtils;
 import com.progencel.kitswikiengine.crypto.DataManager;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
@@ -91,6 +87,7 @@ public class Main extends Game {
         assetManager.load("audio/mysterious.mp3", Music.class);
         assetManager.load("audio/click.wav", Sound.class);
         assetManager.load("audio/hover.wav", Sound.class);
+        AssetUtils.loadFolder(assetManager,"voices","ogg",Sound.class);
         assetManager.finishLoading();
     }
 

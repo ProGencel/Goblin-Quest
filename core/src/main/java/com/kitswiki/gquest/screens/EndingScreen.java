@@ -29,6 +29,7 @@ public class EndingScreen extends ScreenAdapter {
 
     private float time = 0f;
     private boolean finished = false;
+    private int lastVoiceIndex = -1;
 
     public EndingScreen(BitmapFont font, Runnable onFinished, I18NBundle bundle, GameSession gameSession) {
         this.batch = new SpriteBatch();
@@ -43,7 +44,11 @@ public class EndingScreen extends ScreenAdapter {
     }
 
     @Override
-    public void show() {
+    public void show()
+    {
+        time = 0f;
+        finished = false;
+        lastVoiceIndex = -1;
         gameSession.getAudioManager().playMusic(AudioManager.TYPE.MYSTERIOUS);
     }
 
@@ -58,6 +63,11 @@ public class EndingScreen extends ScreenAdapter {
             return;
         }
         int index = (int) (time / LINE_TIME);
+        if(index != lastVoiceIndex)
+        {
+            gameSession.getVoiceManager().play("final." + (index + 1));
+            lastVoiceIndex = index;
+        }
         float t = time - index * LINE_TIME;
 
         float alpha = MathUtils.clamp(
@@ -84,6 +94,12 @@ public class EndingScreen extends ScreenAdapter {
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height, true);
+    }
+
+    @Override
+    public void hide()
+    {
+        gameSession.getVoiceManager().stop();
     }
 
     @Override

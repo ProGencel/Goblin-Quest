@@ -8,7 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.kitswiki.gquest.GameSession;
 import com.kitswiki.gquest.hud.customActors.ClockLabel;
 import com.kitswiki.gquest.hud.customActors.DialogBox;
-import com.kitswiki.gquest.managers.AudioManager;
 import com.kitswiki.gquest.systems.DayNightSystem;
 
 public class Hud {
@@ -25,7 +24,7 @@ public class Hud {
         stack.setFillParent(true);
 
         Skin skin = assetManager.get("UI/dialog/skin/skin.json");
-        this.dialogBox = new DialogBox(skin,gameSession.getAudioManager());
+        this.dialogBox = new DialogBox(skin,gameSession.getAudioManager(),gameSession.getVoiceManager());
         this.clockLabel = new ClockLabel(skin,dayNightSystem,gameSession.getBundle(),gameSession);
     }
 

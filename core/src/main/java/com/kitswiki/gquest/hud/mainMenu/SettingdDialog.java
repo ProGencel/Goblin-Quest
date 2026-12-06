@@ -54,7 +54,8 @@ public class SettingdDialog extends Dialog {
 
     private void setDialog(Skin skin,MainMenuBuilder builder)
     {
-        SelectBox<String> selectBox = createSelectBox(skin, builder);
+        SelectBox<String> selectBox = createSelectBoxLang(skin, builder);
+        SelectBox<String> voiceBox = createSelectBoxVoice(skin);
 
         Slider slider = createSlider(skin);
         Slider sliderM = createSlider(skin);
@@ -64,6 +65,8 @@ public class SettingdDialog extends Dialog {
         Table lanTable = new Table();
         lanTable.add(new Label(builder.getGameSession().getBundle().get("lang"), skin)).left().padRight(20);
         lanTable.add(selectBox).row();
+        lanTable.add(new Label(builder.getGameSession().getBundle().get("dub"), skin)).left().padRight(20);
+        lanTable.add(voiceBox);
 
         Table soundTable = new Table();
         Label valueLabel = new Label(String.valueOf(returnLastVol()),skin);
@@ -113,7 +116,35 @@ public class SettingdDialog extends Dialog {
 
     }
 
-    private static SelectBox<String> createSelectBox(Skin skin, MainMenuBuilder builder) {
+    public static SelectBox<String> createSelectBoxVoice(Skin skin)
+    {
+        SelectBox<String> selectBox = new SelectBox<>(skin);
+        selectBox.setItems("...","Azərbaycanca");
+        selectBox.setSelected(returnLastVoice());
+        selectBox.getStyle().background.setLeftWidth(10);
+
+        selectBox.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                String selected = selectBox.getSelected();
+                switch (selected)
+                {
+                    case "Azərbaycanca" -> {
+                        prefs.putString("voice","az");
+                        prefs.flush();
+                    }
+                    case "..." -> {
+                        prefs.putString("voice","...");
+                        prefs.flush();
+                    }
+                }
+            }
+        });
+        return selectBox;
+    }
+
+    private static SelectBox<String> createSelectBoxLang(Skin skin, MainMenuBuilder builder)
+    {
         SelectBox<String> selectBox = new SelectBox<>(skin);
         selectBox.setItems("Türkçe","English","Azərbaycanca");
         selectBox.setSelected(returnLastLang());
@@ -172,6 +203,19 @@ public class SettingdDialog extends Dialog {
             }
             default -> {
                 return "English";
+            }
+        }
+    }
+
+    private static String returnLastVoice()
+    {
+        switch (prefs.getString("voice"))
+        {
+            case "az" -> {
+                return "Azərbaycanca";
+            }
+            default -> {
+                return "...";
             }
         }
     }

@@ -13,6 +13,8 @@ import com.kitswiki.gquest.components.StateComponent;
 import com.kitswiki.gquest.components.TextureComponent;
 import com.kitswiki.gquest.enums.CharacterState;
 
+import java.util.Locale;
+
 public class AnimationSystem extends IteratingSystem {
 
     private final ComponentMapper<AnimationComponent> ac = ComponentMapper.getFor(AnimationComponent.class);
@@ -56,7 +58,7 @@ public class AnimationSystem extends IteratingSystem {
         }
         else
         {
-            key = layer + "_" + st.charState.name().toLowerCase();
+            key = layer + "_" + st.charState.name().toLowerCase(Locale.ROOT);
         }
         Animation<TextureRegion> a = cache.get(key);
         if(a == null)

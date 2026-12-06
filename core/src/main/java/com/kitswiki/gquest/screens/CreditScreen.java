@@ -11,7 +11,6 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.I18NBundle;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.kitswiki.gquest.GameSession;
 import com.kitswiki.gquest.managers.AudioManager;
@@ -41,6 +40,9 @@ public class CreditScreen extends ScreenAdapter {
         "",
         "#credits.programmer",
         "credits.author",
+        "",
+        "#credits.azvoice",
+        "credits.azvoiceauth",
         "",
         "#credits.asset",
         "credits.assetauthor",

@@ -4,8 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.*;
 import com.kitswiki.gquest.components.InventoryComponent;
 
-import java.util.Locale;
-
 public class DialogManager {
 
     private final InventoryComponent i;
@@ -24,6 +22,7 @@ public class DialogManager {
         public String reqObj;
         public String action;
         public String[] set;
+        public String[] lineKeys;
     }
 
     public static class Choice
@@ -199,6 +198,8 @@ public class DialogManager {
         for (DialogEntry[] entries : dialogs.values()) {
             for (DialogEntry e : entries) {
                 if (e.lines != null) {
+                    e.lineKeys = e.lines.clone();
+
                     for (int n = 0; n < e.lines.length; n++) {
                         e.lines[n] = bundle.get(e.lines[n]);
                     }
